@@ -3,20 +3,281 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fly Juggle</title>
+<title>Fly Juggle — Your AI juggling coach</title>
+<meta name="description" content="Learn to juggle with an AI coach on your iPhone. A guided road of tricks, on-device feedback on every throw, and a 3D siteswap studio.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<meta property="og:title" content="Fly Juggle — Your AI juggling coach">
+<meta property="og:description" content="A guided road of tricks, on-device feedback on every throw, and a 3D siteswap studio.">
+<meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6761447060">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 480px; margin: 80px auto; padding: 0 16px; background: #0a0c10; color: #e0e0e0; }
-  h1 { color: #fff; }
-  a { color: #3388ff; }
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 0; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(900px 420px at 50% 108%, rgba(208,0,0,.07), transparent 70%),
+      linear-gradient(var(--paper), var(--paper-2));
+  }
+  .hero .wrap { text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px 6px 6px; border-radius: 999px;
+    background: var(--paper); box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 14px; color: var(--ink-2); text-decoration: none;
+    transition: color .15s, box-shadow .15s;
+  }
+  .pill b { background: var(--red); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; letter-spacing: .02em; }
+  .pill:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .hero h1 {
+    font-size: clamp(44px, 8vw, 88px); line-height: .98; letter-spacing: -0.045em;
+    margin: 24px auto 20px; max-width: 900px; font-weight: 800;
+  }
+  .hero h1 .dot { color: var(--red); }
+  .hero .lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-2); max-width: 600px; margin: 0 auto 34px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .cta .btn { height: 58px; padding: 0 26px; }
+  .cta-note { margin: 16px 0 0; font-size: 14px; color: var(--ink-3); }
+
+  /* Phones */
+  .phones { position: relative; height: 640px; margin-top: 64px; display: flex; justify-content: center; }
+  .phone {
+    position: absolute; width: 300px; border-radius: 50px; padding: 9px;
+    background: #111; box-shadow: 0 40px 80px -20px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.4);
+  }
+  .phone img { border-radius: 42px; width: 100%; aspect-ratio: 660 / 1434; object-fit: cover; background: #eee; }
+  .phone.center { z-index: 3; top: 0; }
+  .phone.left  { z-index: 2; top: 70px; transform: translateX(-250px) rotate(-7deg) scale(.88); }
+  .phone.right { z-index: 2; top: 70px; transform: translateX(250px) rotate(7deg) scale(.88); }
+  .phones::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(transparent, var(--paper)); z-index: 4; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 96px 0 0; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+  .h2 { font-size: clamp(34px, 5vw, 56px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 18px; font-weight: 800; }
+  .sub { font-size: 19px; color: var(--ink-2); max-width: 560px; margin: 0; }
+
+  .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+  .card {
+    position: relative; overflow: hidden; border-radius: 28px;
+    background: var(--paper-2); padding: 36px 36px 0; min-height: 560px;
+    display: flex; flex-direction: column;
+  }
+  .card .num { font-size: 13px; font-weight: 700; color: var(--ink-3); letter-spacing: .08em; margin-bottom: 14px; }
+  .card h3 { font-size: 28px; letter-spacing: -0.025em; margin: 0 0 10px; line-height: 1.1; }
+  .card p { color: var(--ink-2); margin: 0; font-size: 16.5px; max-width: 420px; }
+  .card .shot {
+    margin: 32px auto 0; width: 270px; height: 340px; border-radius: 40px 40px 0 0; padding: 8px 8px 0;
+    background: #111; box-shadow: 0 30px 60px -20px rgba(0,0,0,.3); overflow: hidden; margin-top: auto;
+    transform: translateY(0); transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .card:hover .shot { transform: translateY(-8px); }
+  .card .shot img { border-radius: 32px 32px 0 0; width: 100%; }
+  .card .body { margin-bottom: 32px; }
+  .card.dark { background: var(--ink); color: #fff; }
+  .card.dark p { color: rgba(255,255,255,.7); }
+  .card.dark .num { color: rgba(255,255,255,.45); }
+  .card.dark .shot { background: #2c2c2c; }
+
+  /* Privacy band */
+  .band {
+    border-radius: 36px; background: var(--ink); color: #fff;
+    padding: clamp(40px, 7vw, 80px); display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center;
+  }
+  .band .h2 { color: #fff; }
+  .band .sub { color: rgba(255,255,255,.7); }
+  .band ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .band li { display: flex; gap: 14px; align-items: flex-start; font-size: 17px; color: rgba(255,255,255,.9); }
+  .band li svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: #ff4b4b; }
+  .band a { color: #fff; text-underline-offset: 3px; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; counter-reset: s; }
+  .step { border-top: 2px solid var(--ink); padding-top: 20px; }
+  .step::before { counter-increment: s; content: "0" counter(s); display: block; font-weight: 700; font-size: 14px; color: var(--red); margin-bottom: 10px; letter-spacing: .06em; }
+  .step h3 { font-size: 22px; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .step p { margin: 0; color: var(--ink-2); }
+
+  /* Community */
+  .community { text-align: center; }
+  .community .sub { margin: 0 auto 32px; }
+  .community .icon { width: 64px; height: 64px; margin: 0 auto 22px; border-radius: 18px; background: #5865F2; display: grid; place-items: center; }
+  .community .icon svg { width: 36px; height: 36px; color: #fff; }
+
+  /* Reveal on scroll */
+  .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 900px) {
+    .features { grid-template-columns: 1fr; }
+    .band { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .phone.left, .phone.right { display: none; }
+    .phones { height: 520px; margin-top: 48px; }
+    .phone { width: 260px; }
+  }
+  @media (max-width: 480px) {
+    .hero { padding-top: 44px; }
+    .card { padding: 28px 24px 0; min-height: 0; }
+    .card .shot { width: 230px; height: 300px; }
+    .cta .btn { width: 100%; }
+  }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<h1>Fly Juggle</h1>
-<p>Your AI juggling coach for iPhone.</p>
-<ul>
-  <li><a href="privacy.html">Privacy Policy</a></li>
-  <li><a href="terms.html">Terms of Service</a></li>
-  <li><a href="mailto:tima.babenko@gmail.com">Support: tima.babenko@gmail.com</a></li>
-</ul>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Fly Juggle</a>
+    <nav class="nav">
+      <a class="link" href="#features">Features</a>
+      <a class="link" href="#privacy">Privacy</a>
+      <a class="link" href="https://discord.gg/n4XAbv9GWg" target="_blank" rel="noopener">Discord</a>
+      <a class="btn btn-dark btn-sm" href="https://apps.apple.com/app/id6761447060">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <a class="pill" href="https://discord.gg/n4XAbv9GWg" target="_blank" rel="noopener"><b>NEW</b> Join us on Discord →</a>
+      <h1>Your AI juggling coach<span class="dot">.</span></h1>
+      <p class="lede">Learn trick by trick on a guided road, film yourself for feedback on every throw, and explore any pattern in 3D.</p>
+      <div class="cta">
+        <a class="btn btn-dark" href="https://apps.apple.com/app/id6761447060">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.57c-.02-2.3 1.88-3.41 1.97-3.47-1.07-1.57-2.74-1.78-3.34-1.81-1.42-.14-2.77.84-3.49.84-.72 0-1.83-.82-3.01-.8-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.25-2.54 1.27-2.6-.03-.01-2.44-.94-2.47-3.69zM14.07 5.8c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.78-.97 2.83 1.03.08 2.07-.52 2.71-1.29z"/></svg>
+          <span class="stack"><small>Download on the</small><span>App Store</span></span>
+        </a>
+        <a class="btn btn-light" href="#features">See how it works</a>
+      </div>
+      <p class="cta-note">Free to download · iPhone</p>
+
+      <div class="phones" aria-hidden="true">
+        <div class="phone left"><img src="assets/shots/siteswap.jpg" alt=""></div>
+        <div class="phone center"><img src="assets/shots/road.jpg" alt=""></div>
+        <div class="phone right"><img src="assets/shots/progress.jpg" alt=""></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <p class="eyebrow reveal">What's inside</p>
+      <h2 class="h2 reveal">Everything you need to go<br>from three balls to nine.</h2>
+      <div class="features">
+        <article class="card reveal">
+          <div class="body">
+            <div class="num">01 — THE ROAD</div>
+            <h3>A clear path, one trick at a time.</h3>
+            <p>Travel through four worlds, from your first cascade to expert patterns. Every trick comes with an animation, a tutorial and a goal to beat.</p>
+          </div>
+          <div class="shot"><img src="assets/shots/road.jpg" alt="The Road: a winding path of tricks through a meadow" loading="lazy"></div>
+        </article>
+        <article class="card dark reveal">
+          <div class="body">
+            <div class="num">02 — AI COACH</div>
+            <h3>Film it. Get scored on every throw.</h3>
+            <p>Record or import a clip and the coach tracks every ball and your body, scores your height, symmetry and spacing, and tells you what to fix next.</p>
+          </div>
+          <div class="shot"><img src="assets/shots/coach.jpg" alt="AI Coach: record a clip or pick one from your camera roll" loading="lazy"></div>
+        </article>
+        <article class="card reveal">
+          <div class="body">
+            <div class="num">03 — SITESWAP STUDIO</div>
+            <h3>Any pattern, in 3D.</h3>
+            <p>Type a siteswap and watch it juggled from every angle. Slow it down, zoom in, or let the generator find a new pattern for you.</p>
+          </div>
+          <div class="shot"><img src="assets/shots/siteswap.jpg" alt="Siteswap studio juggling a seven-ball pattern in 3D" loading="lazy"></div>
+        </article>
+        <article class="card reveal">
+          <div class="body">
+            <div class="num">04 — PROGRESS</div>
+            <h3>See yourself get better.</h3>
+            <p>Earn XP and Aura as you learn, level up, keep your streak alive and see every session on your calendar.</p>
+          </div>
+          <div class="shot"><img src="assets/shots/progress.jpg" alt="Progress: streak, weekly stats and an activity calendar" loading="lazy"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div class="wrap">
+      <div class="band reveal">
+        <div>
+          <p class="eyebrow" style="color:#ff4b4b">Private by design</p>
+          <h2 class="h2">Your videos stay<br>on your phone.</h2>
+          <p class="sub">AI Coach analysis runs entirely on your iPhone. Nothing is uploaded unless you choose to share a trick.</p>
+        </div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Ball tracking and pose analysis on device</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads, and your data is never sold</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Never used to train public AI models</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Read the full <a href="privacy.html">Privacy Policy</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <div class="wrap">
+      <p class="eyebrow reveal">How it works</p>
+      <h2 class="h2 reveal">Three steps. Every session.</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Pick a trick</h3><p>Choose the next stop on your road, or any pattern you want to learn.</p></div>
+        <div class="step reveal"><h3>Juggle and film</h3><p>Prop up your phone and go. The coach watches every throw and catch.</p></div>
+        <div class="step reveal"><h3>Fix one thing</h3><p>Get your scores and a clear next step, then go again and watch them climb.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community -->
+  <section class="community">
+    <div class="wrap reveal">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.27 18.27 0 0 0-5.49 0 12.64 12.64 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.23-2a.08.08 0 0 0-.04-.1 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01l.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.1c.36.7.78 1.37 1.23 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.67-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></div>
+      <h2 class="h2">Juggle with us.</h2>
+      <p class="sub">Share your runs, get tips from other jugglers, and try new features before anyone else.</p>
+      <div class="cta">
+        <a class="btn btn-dark" href="https://discord.gg/n4XAbv9GWg" target="_blank" rel="noopener">Join the Discord</a>
+        <a class="btn btn-light" href="https://apps.apple.com/app/id6761447060">Download the app</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon.png" alt="">Fly Juggle</a>
+    <nav>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:tima.babenko@gmail.com">Support</a>
+      <a href="https://discord.gg/n4XAbv9GWg" target="_blank" rel="noopener">Discord</a>
+    </nav>
+    <span>© 2026 Fly Juggle</span>
+  </div>
+</footer>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
 </body>
 </html>
