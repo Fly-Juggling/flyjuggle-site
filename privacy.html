@@ -28,7 +28,7 @@
     <div class="wrap">
       <p class="eyebrow">Legal</p>
       <h1>Fly Juggle Privacy Policy</h1>
-      <p class="date">Effective Date: July 7, 2026</p>
+      <p class="date">Effective Date: December 14, 2026</p>
     </div>
   </div>
 
@@ -41,21 +41,24 @@
         <li><a href="#3-analytics">Analytics</a></li>
         <li><a href="#4-subscription-and-purchase-data">Subscription and Purchase Data</a></li>
         <li><a href="#5-analysis-data">Analysis Data</a></li>
-        <li><a href="#6-third-party-sharing">Third-Party Sharing</a></li>
-        <li><a href="#7-data-retention">Data Retention</a></li>
-        <li><a href="#8-permissions">Permissions</a></li>
-        <li><a href="#9-your-choices-and-data-deletion">Your Choices and Data Deletion</a></li>
-        <li><a href="#10-children">Children</a></li>
-        <li><a href="#11-changes">Changes</a></li>
-        <li><a href="#12-contact">Contact</a></li>
+        <li><a href="#6-email-and-sign-in-with-apple">Email and Sign in with Apple</a></li>
+        <li><a href="#7-progress-sync">Progress Sync</a></li>
+        <li><a href="#8-apple-watch-and-health">Apple Watch and Health</a></li>
+        <li><a href="#9-third-party-sharing">Third-Party Sharing</a></li>
+        <li><a href="#10-data-retention">Data Retention</a></li>
+        <li><a href="#11-permissions">Permissions</a></li>
+        <li><a href="#12-your-choices-and-data-deletion">Your Choices and Data Deletion</a></li>
+        <li><a href="#13-children">Children</a></li>
+        <li><a href="#14-changes">Changes</a></li>
+        <li><a href="#15-contact">Contact</a></li>
       </ol>
     </nav>
     <article class="prose">
     <h2 id="1-overview">1. Overview</h2>
-    <p>Fly Juggle ("the App", "we", "our") is committed to your privacy. This policy describes what data the App collects, how it is used, and your choices.</p>
+    <p>Fly Juggle ("the App", "we", "our") is published by Fly Juggling LLC and is committed to your privacy. This policy describes what data the App collects, how it is used, and your choices.</p>
 
     <h2 id="2-videos-and-media">2. Videos and Media</h2>
-    <p><strong>Imported or recorded clips:</strong> When you import a video from Photos or record a clip using the camera, the App accesses that media only to analyze your juggling or to save a replay you explicitly request. <strong>AI Coach</strong> reads your clip on-device using Google MediaPipe and on-device machine-learning frameworks; tracking, scoring, overlays, and replays are computed locally. <strong>Your video files and frames are never uploaded for AI Coach analysis.</strong> The only exception is if you choose to <strong>share a trick</strong>: tapping Share generates a short animated GIF of that replay and uploads it to our storage provider (Supabase) to create a public shareable link. No media leaves your device unless you explicitly tap Share.</p>
+    <p><strong>Imported or recorded clips:</strong> When you import a video from Photos or record a clip using the camera, the App accesses that media only to analyze your juggling or to save a replay you explicitly request. <strong>AI Coach</strong> reads your clip on-device using Google MediaPipe and on-device machine-learning frameworks; tracking, scoring, overlays, and replays are computed locally. Analysis can keep running briefly in the background if you leave the App mid-scan; it still runs only on your device. <strong>Your video files and frames are never uploaded for AI Coach analysis.</strong> The only exception is if you choose to <strong>share a trick</strong>: tapping Share generates a short animated GIF of that replay and uploads it to our storage provider (Supabase) to create a public shareable link. No media leaves your device unless you explicitly tap Share.</p>
     <p><strong>AI text features:</strong> Some features (trick recommendations, coaching advice) may send short <strong>structured summaries</strong> (for example trick name, numerical scores, timing metrics, and other juggling statistics derived from on-device analysis) through Fly Juggle server infrastructure to AI service providers. These payloads do <strong>not</strong> include raw video or pixel data.</p>
     <p><strong>Replay export:</strong> If you tap Save, generated replay videos are written to your Photo Library at your request.</p>
 
@@ -74,39 +77,51 @@
     <h2 id="5-analysis-data">5. Analysis Data</h2>
     <p>Analysis results such as scores, throw observations, catch locations, timing metrics, and progression history are stored locally on your device so your past sessions appear inside the App. Optional coaching-text features may send only the structured summaries described in Section 2; they do not include your video.</p>
 
-    <h2 id="6-third-party-sharing">6. Third-Party Sharing</h2>
+    <h2 id="6-email-and-sign-in-with-apple">6. Email and Sign in with Apple</h2>
+    <p>During setup you can give us an email address, either by typing it or with <strong>Sign in with Apple</strong>, so we can save your coaching plan and send you coaching tips and App updates. With Sign in with Apple we receive the email address you choose to share (which may be an Apple private relay address) and, the first time only, the name on your Apple ID. We store the email with your device identifier in Supabase, attach it to your subscription record in RevenueCat and your analytics profile in PostHog, and use our email provider (Klaviyo) to send messages. Every email includes an unsubscribe link. Giving an email is optional; the App works without it. If you joined through a partner's referral or affiliate code, we record that code so the partner can be credited.</p>
+
+    <h2 id="7-progress-sync">7. Progress Sync</h2>
+    <p>To keep your progress safe when you reinstall the App or switch iPhones on the same Apple ID, the App backs up your progress (for example level, XP, Aura, unlocked and learned tricks, streaks, and settings) to Supabase. The backup is tied to a random sync identifier stored in your Keychain (synced through iCloud Keychain if you use it), not to your name. It does not include any video.</p>
+
+    <h2 id="8-apple-watch-and-health">8. Apple Watch and Health</h2>
+    <p>If you use the Fly Juggle Apple Watch app, it uses the Watch's motion sensors to count your catches, and it runs your juggling session as a workout so counting keeps going while your wrist is down. Motion data is processed on the Watch and only the catch count is sent to your iPhone. The App asks for Health access only so watchOS lets it run a workout session: <strong>it does not read any data from Health and does not save workouts to Health.</strong> Health data is never used for advertising or shared with third parties.</p>
+
+    <h2 id="9-third-party-sharing">9. Third-Party Sharing</h2>
     <p>We share data only with service providers necessary to operate the App:</p>
     <ul>
       <li><strong>PostHog:</strong> product analytics and crash diagnostics (US-based; app usage tied to a device identifier)</li>
       <li><strong>RevenueCat:</strong> subscription purchase validation and management (store receipt and a device identifier)</li>
-      <li><strong>Supabase:</strong> backend for features you use, such as referrals, gift codes, coaching-call scheduling, and shareable trick links; stores a device identifier and, only if you share a trick, the generated GIF of that clip</li>
+      <li><strong>Supabase:</strong> backend for features you use, such as progress sync, email sign-up, referrals, gift codes, coaching-call scheduling, and shareable trick links; stores a device identifier, your progress backup, your email if you give one, and, only if you share a trick, the generated GIF of that clip</li>
+      <li><strong>Klaviyo:</strong> sending coaching and update emails, only if you give us your email</li>
       <li><strong>OpenAI / AI providers:</strong> short structured prompts for AI coaching text (no raw video)</li>
       <li><strong>Fly Juggle server infrastructure:</strong> routing structured coaching prompts to AI providers</li>
     </ul>
     <p>We do not sell your data. We do not share your data with advertising networks.</p>
 
-    <h2 id="7-data-retention">7. Data Retention</h2>
-    <p>Structured coaching-text payloads are processed according to Section 2. Analysis summaries and progression history remain on-device until you reset your profile or delete the App. Anonymous analytics data is retained by PostHog per their data retention policy.</p>
+    <h2 id="10-data-retention">10. Data Retention</h2>
+    <p>Structured coaching-text payloads are processed according to Section 2. Analysis summaries and session history remain on-device until you reset your profile or delete the App. Your progress backup (Section 7) and email (Section 6) are kept until you ask us to delete them. Anonymous analytics data is retained by PostHog per their data retention policy.</p>
 
-    <h2 id="8-permissions">8. Permissions</h2>
+    <h2 id="11-permissions">11. Permissions</h2>
     <ul>
       <li><strong>Camera:</strong> used when you record a juggling clip.</li>
       <li><strong>Photo Library (read):</strong> used when you import a video for analysis.</li>
       <li><strong>Photo Library (add):</strong> used when you save a generated replay.</li>
+      <li><strong>Motion and Health (Apple Watch only):</strong> used to count catches and keep a juggling session running, as described in Section 8.</li>
+      <li><strong>Notifications:</strong> used, if you allow them, for practice reminders and to tell you when a video scan finishes.</li>
     </ul>
-    <p>The App does not record microphone audio: there is no microphone permission prompt and no audio capture path in the shipping build.</p>
+    <p>The App does not record microphone audio for analysis, and audio is never uploaded.</p>
 
-    <h2 id="9-your-choices-and-data-deletion">9. Your Choices and Data Deletion</h2>
-    <p>You can revoke camera and media permissions at any time in your device settings (iOS: Settings → Fly Juggle; Android: Settings → Apps → Fly Juggle → Permissions). You can manage or cancel a subscription in the App Store (iOS) or Google Play → Subscriptions (Android). You can reset all local profile and progression data from the App's Profile settings screen. To request deletion of or ask questions about server-processed data (for example coaching-text requests, referral, or shared-trick data), email <a href="mailto:tima.babenko@gmail.com">tima.babenko@gmail.com</a> (developer) or reach us on <a href="https://discord.gg/RCjSQ65WCn">Discord</a>.</p>
+    <h2 id="12-your-choices-and-data-deletion">12. Your Choices and Data Deletion</h2>
+    <p>You can revoke camera and media permissions at any time in your device settings (iOS: Settings → Fly Juggle; Android: Settings → Apps → Fly Juggle → Permissions). You can unsubscribe from emails with the link in any email. You can manage or cancel a subscription in the App Store (iOS) or Google Play → Subscriptions (Android). You can reset all local profile and progression data from the App's Profile settings screen. To request deletion of or ask questions about server-processed data (for example your progress backup, email, coaching-text requests, referral, or shared-trick data), email <a href="mailto:tima.babenko@gmail.com">tima.babenko@gmail.com</a> (developer) or reach us on <a href="https://discord.gg/n4XAbv9GWg">Discord</a>.</p>
 
-    <h2 id="10-children">10. Children</h2>
+    <h2 id="13-children">13. Children</h2>
     <p>The App is not directed at children under 13 and is not in the Kids Category. We do not knowingly collect personal information from children under 13.</p>
 
-    <h2 id="11-changes">11. Changes</h2>
+    <h2 id="14-changes">14. Changes</h2>
     <p>We may update this Privacy Policy from time to time. Continued use of the App after a change becomes effective constitutes acceptance of the updated policy.</p>
 
-    <h2 id="12-contact">12. Contact</h2>
-    <p>For privacy questions or data deletion requests: <a href="mailto:tima.babenko@gmail.com">tima.babenko@gmail.com</a> (developer), or <a href="https://discord.gg/RCjSQ65WCn">Discord</a>.</p>
+    <h2 id="15-contact">15. Contact</h2>
+    <p>For privacy questions or data deletion requests: <a href="mailto:tima.babenko@gmail.com">tima.babenko@gmail.com</a> (developer), or <a href="https://discord.gg/n4XAbv9GWg">Discord</a>.</p>
     </article>
   </div>
 </main>
